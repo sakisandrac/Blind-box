@@ -23,6 +23,11 @@ footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 .lobby-shell{width:100%;max-width:760px;margin-inline:auto;min-width:0}
 @media(orientation:landscape){.lobby-shell{max-width:1000px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.lobby-logo,.lobby-art{grid-column:1}.lobby-play{grid-column:2;grid-row:1}.lobby-actions{grid-column:2;grid-row:2}.lobby-count{grid-column:1/-1}.lobby-art svg{max-height: min(38dvh,230px)}}
 @media(min-width:900px){header,main,footer{padding-inline:max(24px,env(safe-area-inset-left),env(safe-area-inset-right))}}
+
+/* Center on the physical viewport rather than asymmetric side safe areas. */
+header,main,footer{padding-inline:14px}
+.game-lobby main{padding-inline:clamp(14px,4vw,28px)}
+@media(min-width:900px){header,main,footer{padding-inline:24px}.game-lobby main{padding-inline:28px}}
 </style></head><body><header><div><small>✦ THE LITTLE MYSTERY CLUB</small><h1>Blind Box Studio</h1></div><nav><button class="secondary" id="home">Home</button><button class="secondary" id="badges">Trophy cabinet</button></nav></header><main id="app"></main><footer>Made for the joy of little surprises ♡</footer><script type="module">
 const app=document.querySelector('#app');const id=()=>crypto.randomUUID();let series=[],active=null,busy=false,screen=0;
 try{const response=await fetch('./collections.json');if(!response.ok)throw Error('Collection manifest unavailable');series=(await response.json()).map(s=>({...s,pulls:[]}));}catch(e){app.textContent='Could not load collections. Please reload.';throw e}
