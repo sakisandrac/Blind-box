@@ -1,0 +1,49 @@
+name: Deploy Blind Box Studio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and stage site
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, shutil
+          root = pathlib.Path.cwd()
+          out = root / '_site'
+          out.mkdir(exist_ok=True)
+          files = {'index.html', 'collections.json'}
+          for series in json.loads((root / 'collections.json').read_text()):
+              assert series['characters'], 'Empty collection'
+              files.add(series['box'])
+              files.update(c['image'] for c in series['characters'])
+          for name in files:
+              path = pathlib.Path(name)
+              assert not path.is_absolute() and '..' not in path.parts, name
+              assert (root / path).is_file(), f'Missing asset: {name}'
+              (out / path).parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(root / path, out / path)
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
