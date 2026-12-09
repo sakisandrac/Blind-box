@@ -1,0 +1,56 @@
+{
+  "name": "Marvel Heroic Era",
+  "characters": [
+    {
+      "name": "Black Panther",
+      "image": "character-1.jpeg"
+    },
+    {
+      "name": "Black Widow",
+      "image": "character-2.jpeg"
+    },
+    {
+      "name": "Loki",
+      "image": "character-3.jpeg"
+    },
+    {
+      "name": "Miles Morales",
+      "image": "character-4.jpeg"
+    },
+    {
+      "name": "Cyclops",
+      "image": "character-5.jpeg"
+    },
+    {
+      "name": "Wolverine",
+      "image": "character-6.jpeg"
+    },
+    {
+      "name": "Spider-Man",
+      "image": "character-7.jpeg"
+    },
+    {
+      "name": "Iron Man",
+      "image": "character-8.jpeg"
+    },
+    {
+      "name": "Captain America",
+      "image": "character-9.jpeg"
+    },
+    {
+      "name": "Thor",
+      "image": "character-10.jpeg"
+    },
+    {
+      "name": "Mister Fantastic",
+      "image": "character-11.jpeg"
+    },
+    {
+      "name": "Doctor Doom",
+      "image": "character-12.jpeg"
+    }
+  ],
+  "secretNames": {
+    "secret-1": "God Emperor Doom (Silver)"
+  }
+}
