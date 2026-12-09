@@ -1,0 +1,38 @@
+{
+  "name": "SKULLPANDA — Who’s Online?",
+  "characters": [
+    {
+      "name": "Lavender",
+      "image": "character-1.jpeg"
+    },
+    {
+      "name": "Blue Star",
+      "image": "character-2.jpeg"
+    },
+    {
+      "name": "Striped Tail",
+      "image": "character-3.jpeg"
+    },
+    {
+      "name": "Pink Stars",
+      "image": "character-4.jpeg"
+    },
+    {
+      "name": "Pink Hood",
+      "image": "character-5.jpeg"
+    },
+    {
+      "name": "Ice Blue",
+      "image": "character-6.jpeg"
+    },
+    {
+      "name": "Dark Bunny",
+      "image": "character-7.jpeg"
+    },
+    {
+      "name": "Yellow & White",
+      "image": "character-8.jpeg"
+    }
+  ],
+  "secretName": "Silver & Black"
+}
