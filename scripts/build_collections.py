@@ -1,4 +1,4 @@
-import json, pathlib, shutil
+import json, pathlib, shutil, re
 root = pathlib.Path(__file__).resolve().parent.parent
 out = root / '_site'
 out.mkdir(exist_ok=True)
@@ -22,17 +22,19 @@ for folder in sorted((root / 'collections').iterdir()):
     normal = data['characters']
     if not normal:
         raise ValueError(f'No regular characters: {folder.name}')
-    secrets = [p for p in folder.iterdir() if p.is_file() and p.stem.lower() == 'secret' and p.suffix.lower() in {'.jpeg','.jpg','.png','.webp'}]
-    if len(secrets) > 1:
-        raise ValueError(f'Multiple secret images: {folder.name}')
+    secrets = sorted(p for p in folder.iterdir() if p.is_file() and re.fullmatch(r'secret(?:-[1-9][0-9]*)?', p.stem.lower()) and p.suffix.lower() in {'.jpeg','.jpg','.png','.webp'})
+    if len({p.stem.lower() for p in secrets}) != len(secrets):
+        raise ValueError(f'Duplicate secret identifiers: {folder.name}')
     n = len(normal)
     characters = []
     for i, c in enumerate(normal):
-        if pathlib.Path(c['image']).stem.lower() in {'secret','box'}:
+        if pathlib.Path(c['image']).stem.lower() == 'box' or re.fullmatch(r'secret(?:-[1-9][0-9]*)?', pathlib.Path(c['image']).stem.lower()):
             raise ValueError('Reserved image name in regular lineup')
-        characters.append(dict(id=f'character-{i+1}', name=c['name'], image=asset(c['image']), weight=71 if secrets else 1))
-    if secrets:
-        characters.append(dict(id='secret', name=data.get('secretName','Secret'), image=asset(secrets[0].name), weight=n, isSecret=True))
+        characters.append(dict(id=f'character-{i+1}', name=c['name'], image=asset(c['image']), weight=71*len(secrets) if secrets else 1))
+    for p in secrets:
+        key = p.stem.lower()
+        name = data.get('secretNames', {}).get(key, data.get('secretName', 'Secret' if len(secrets)==1 else key.replace('-', ' ').title()))
+        characters.append(dict(id=key, name=name, image=asset(p.name), weight=n, isSecret=True))
     boxes = [p for p in folder.iterdir() if p.is_file() and p.stem.lower() == 'box' and p.suffix.lower() in {'.jpeg','.jpg','.png','.webp'}]
     if len(boxes) != 1:
         raise ValueError(f'Expected exactly one box image: {folder.name}')

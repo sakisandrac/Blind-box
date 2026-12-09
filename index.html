@@ -30,7 +30,7 @@ function badgeView(){
  start();const head=el('div',undefined,'badge-head');head.append(el('h2','My badges'),el('p',badges.length+' badges earned · Your little trophy cabinet','muted'));app.append(head);
  if(storageWarning)app.append(el('p','Browser storage is unavailable. Badges may not survive a refresh.','error'));
  const grid=el('div',undefined,'badge-grid');
- for(const s of series){const kinds=s.characters.some(c=>c.isSecret)?['regular','master']:['regular'];const group=el('section',undefined,'badge-group');group.append(el('h3',s.name));const row=el('div',undefined,'badge-pair');for(const kind of kinds){const earned=badges.find(b=>b.seriesId===s.id&&b.kind===kind),card=el('article',undefined,'badge-card'+(earned?'':' unearned'));card.append(badgeMedal(kind),el('strong',badgeTitle(kind)),el('small',kind==='master'?'Every character + secret':'All regular characters'),el('small',earned?'Earned '+new Date(earned.earnedAt).toLocaleDateString():'Not earned yet'));row.append(card)}group.append(row);grid.append(group)}
+ for(const s of series){const kinds=s.characters.some(c=>c.isSecret)?['regular','master']:['regular'];const group=el('section',undefined,'badge-group');group.append(el('h3',s.name));const row=el('div',undefined,'badge-pair');for(const kind of kinds){const earned=badges.find(b=>b.seriesId===s.id&&b.kind===kind),card=el('article',undefined,'badge-card'+(earned?'':' unearned'));card.append(badgeMedal(kind),el('strong',badgeTitle(kind)),el('small',kind==='master'?'Every character + all secrets':'All regular characters'),el('small',earned?'Earned '+new Date(earned.earnedAt).toLocaleDateString():'Not earned yet'));row.append(card)}group.append(row);grid.append(group)}
  for(const b of badges.filter(b=>!series.some(s=>s.id===b.seriesId))){const card=el('article',undefined,'badge-card');card.append(badgeMedal(b.kind),el('strong',badgeTitle(b.kind)),el('small',b.seriesName||b.seriesId));grid.append(card)}
  app.append(grid);const reset=button('Clear all badges',confirmReset,'badge-reset secondary');reset.disabled=!badges.length&&!series.some(s=>s.pulls.length);app.append(reset);
 }
@@ -45,11 +45,12 @@ function celebrateCollection(series,level,earned=[]){
  const grand=level===2,dialog=el('dialog',undefined,'milestone-dialog '+(grand?'grand':'regular')),panel=el('div',undefined,'milestone-panel'),confetti=el('div',undefined,'milestone-confetti');
  dialog.setAttribute('aria-labelledby','milestone-title');confetti.setAttribute('aria-hidden','true');
  for(let i=0;i<(grand?80:30);i++){const piece=el('span',i%3===0?'✦':i%3===1?'♥':'●');piece.style.setProperty('--x',((i*37)%100)+'%');piece.style.setProperty('--delay',((i*83)%1800)+'ms');piece.style.setProperty('--drift',((i*47)%180-90)+'px');piece.style.setProperty('--color',['#d786b4','#b69ce8','#eab857','#8fcfca','#f1a6c5'][i%5]);confetti.append(piece)}
- const title=el('h2',grand?'Collection complete!':'Only the secret left!');title.id='milestone-title';
+ const remaining=series.characters.filter(c=>c.isSecret&&!series.pulls.includes(c.id)).length;
+ const title=el('h2',grand?'Collection complete!':remaining===1?'Only the secret left!':'Only the secrets left!');title.id='milestone-title';
  const owned=new Set(series.pulls),lineup=el('div',undefined,'milestone-lineup');
  for(const c of series.characters.filter(c=>owned.has(c.id))){const picture=img(c.image,c.name);if(c.isSecret)picture.classList.add('milestone-secret');lineup.append(picture)}
  const close=button(grand?'Admire my collection':'Keep collecting',()=>dialog.close());
- panel.append(el('div',grand?'♛':'✦','milestone-emblem'),el('small',grand?'MASTER COLLECTOR':'REGULAR COLLECTION COMPLETE'),title,el('p',grand?'You collected every character in '+series.name+'!':'You found every regular character. The rare secret is the last one waiting for you!'),lineup,close);
+ panel.append(el('div',grand?'♛':'✦','milestone-emblem'),el('small',grand?'MASTER COLLECTOR':'REGULAR COLLECTION COMPLETE'),title,el('p',grand?'You collected every character in '+series.name+'!':'You found every regular character. '+(remaining===1?'Just one rare secret remains!':remaining+' rare secrets remain!')),lineup,close);
  if(earned.length){const awards=el('div',undefined,'milestone-awards');awards.append(el('strong','New badge'+(earned.length>1?'s':'')+' unlocked!'));const medals=el('div',undefined,'badge-pair');for(const kind of earned){const item=el('div',undefined,'milestone-award');item.append(badgeMedal(kind),el('small',badgeTitle(kind)));medals.append(item)}awards.append(medals);panel.insertBefore(awards,close)}dialog.append(confetti,panel);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();close.focus();
 }
 function open(key){
@@ -67,7 +68,7 @@ function open(key){
   message.textContent='Shake for two hints, or open right away!';sync();
  }
  function update(){
-  const milestone=collectionMilestone(s.characters,s.pulls);stats.textContent=s.pulls.length+' opened · '+new Set(s.pulls).size+' / '+s.characters.length+' collected'+(milestone===2?' · ✦ Complete!':milestone===1?' · Only the secret left!':'');collection.replaceChildren();
+  const milestone=collectionMilestone(s.characters,s.pulls);stats.textContent=s.pulls.length+' opened · '+new Set(s.pulls).size+' / '+s.characters.length+' collected'+(milestone===2?' · ✦ Complete!':milestone===1?(s.characters.filter(c=>c.isSecret&&!s.pulls.includes(c.id)).length===1?' · Only the secret left!':' · Only the secrets left!'):'');collection.replaceChildren();
   for(const c of s.characters){const count=s.pulls.filter(p=>p===c.id).length,card=el('div',undefined,'tile');card.append(img(c.image,count?c.name:'Mystery character',count?'':'locked'),el('strong',count?c.name:'???'),el('small',count?'Collected × '+count:'Not unlocked'));collection.append(card)}
  }
  async function shake(){

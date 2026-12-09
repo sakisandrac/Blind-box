@@ -1,0 +1,33 @@
+{
+  "name": "SKULLPANDA × My Little Pony",
+  "characters": [
+    {
+      "name": "Rarity",
+      "image": "character-1.jpeg"
+    },
+    {
+      "name": "Twilight Sparkle",
+      "image": "character-2.jpeg"
+    },
+    {
+      "name": "Rainbow Dash",
+      "image": "character-3.jpeg"
+    },
+    {
+      "name": "Pinkie Pie",
+      "image": "character-4.jpeg"
+    },
+    {
+      "name": "Fluttershy",
+      "image": "character-5.jpeg"
+    },
+    {
+      "name": "Applejack",
+      "image": "character-6.jpeg"
+    }
+  ],
+  "secretNames": {
+    "secret-1": "Black & Blue Secret",
+    "secret-2": "Orange & Red Secret"
+  }
+}
