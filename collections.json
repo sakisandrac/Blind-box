@@ -2,52 +2,52 @@
   {
     "id": "whos-online",
     "name": "SKULLPANDA — Who’s Online?",
-    "box": "images/whos-online/IMG_1324.jpeg",
+    "box": "IMG_1324.jpeg",
     "characters": [
       {
         "id": "character-1",
         "name": "Silver & Black",
-        "image": "images/whos-online/IMG_1325.jpeg"
+        "image": "IMG_1325.jpeg"
       },
       {
         "id": "character-2",
         "name": "Lavender",
-        "image": "images/whos-online/IMG_1326.jpeg"
+        "image": "IMG_1326.jpeg"
       },
       {
         "id": "character-3",
         "name": "Blue Star",
-        "image": "images/whos-online/IMG_1327.jpeg"
+        "image": "IMG_1327.jpeg"
       },
       {
         "id": "character-4",
         "name": "Striped Tail",
-        "image": "images/whos-online/IMG_1328.jpeg"
+        "image": "IMG_1328.jpeg"
       },
       {
         "id": "character-5",
         "name": "Pink Stars",
-        "image": "images/whos-online/IMG_1329.jpeg"
+        "image": "IMG_1329.jpeg"
       },
       {
         "id": "character-6",
         "name": "Pink Hood",
-        "image": "images/whos-online/IMG_1330.jpeg"
+        "image": "IMG_1330.jpeg"
       },
       {
         "id": "character-7",
         "name": "Ice Blue",
-        "image": "images/whos-online/IMG_1331.jpeg"
+        "image": "IMG_1331.jpeg"
       },
       {
         "id": "character-8",
         "name": "Dark Bunny",
-        "image": "images/whos-online/IMG_1332.jpeg"
+        "image": "IMG_1332.jpeg"
       },
       {
         "id": "character-9",
         "name": "Yellow & White",
-        "image": "images/whos-online/IMG_1333.jpeg"
+        "image": "IMG_1333.jpeg"
       }
     ]
   }
