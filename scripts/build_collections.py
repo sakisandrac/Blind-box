@@ -1,0 +1,42 @@
+import json, pathlib, shutil
+root = pathlib.Path(__file__).resolve().parent.parent
+out = root / '_site'
+out.mkdir(exist_ok=True)
+shutil.copy2(root / 'index.html', out / 'index.html')
+series_list = []
+for folder in sorted((root / 'collections').iterdir()):
+    if not folder.is_dir():
+        continue
+    config = folder / 'collection.json'
+    if not config.is_file():
+        continue
+    data = json.loads(config.read_text())
+    def asset(filename):
+        path = pathlib.Path(filename)
+        if path.name != filename or path.suffix.lower() not in {'.jpeg', '.jpg', '.png', '.webp'} or not (folder / path).is_file():
+            raise ValueError(f'Invalid or missing image: {folder.name}/{filename}')
+        dest = out / 'collections' / folder.name / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(folder / path, dest)
+        return dest.relative_to(out).as_posix()
+    normal = data['characters']
+    if not normal:
+        raise ValueError(f'No regular characters: {folder.name}')
+    secrets = [p for p in folder.iterdir() if p.is_file() and p.stem.lower() == 'secret' and p.suffix.lower() in {'.jpeg','.jpg','.png','.webp'}]
+    if len(secrets) > 1:
+        raise ValueError(f'Multiple secret images: {folder.name}')
+    n = len(normal)
+    characters = []
+    for i, c in enumerate(normal):
+        if pathlib.Path(c['image']).stem.lower() in {'secret','box'}:
+            raise ValueError('Reserved image name in regular lineup')
+        characters.append(dict(id=f'character-{i+1}', name=c['name'], image=asset(c['image']), weight=71 if secrets else 1))
+    if secrets:
+        characters.append(dict(id='secret', name=data.get('secretName','Secret'), image=asset(secrets[0].name), weight=n, isSecret=True))
+    boxes = [p for p in folder.iterdir() if p.is_file() and p.stem.lower() == 'box' and p.suffix.lower() in {'.jpeg','.jpg','.png','.webp'}]
+    if len(boxes) != 1:
+        raise ValueError(f'Expected exactly one box image: {folder.name}')
+    series_list.append(dict(id=folder.name, name=data['name'], box=asset(boxes[0].name), characters=characters))
+if not series_list:
+    raise ValueError('No collections found')
+(out / 'collections.json').write_text(json.dumps(series_list, ensure_ascii=False, indent=2))
