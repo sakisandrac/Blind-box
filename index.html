@@ -19,9 +19,9 @@ function open(key){
  const s=active,token=screen,hero=el('section',undefined,'hero'),stage=el('div',undefined,'stage'),message=el('p'),title=el('h2',s.name),stats=el('small'),collection=el('div',undefined,'grid'),hints=el('div',undefined,'hints'),controls=el('div',undefined,'controls');
  message.setAttribute('aria-live','polite');
  let phase='sealed',prize=null,excluded=[];
- const shakeButton=button('Shake box',shake),openButton=button('Open box',reveal),nextButton=button('Get another box',showBox,'secondary');
+ const shakeButton=button('Shake box',shake),openButton=button('Open box',reveal),nextButton=button('Get another box',showBox,'secondary'),retryButton=button('Try another box',()=>{if(phase==='hinted'&&screen===token)showBox()},'secondary');
  function sync(){
-  shakeButton.hidden=phase!=='sealed';openButton.hidden=phase==='revealed'||phase==='drawing';openButton.disabled=phase==='shaking';nextButton.hidden=phase!=='revealed';
+  shakeButton.hidden=phase!=='sealed';openButton.hidden=phase==='revealed'||phase==='drawing';openButton.disabled=phase==='shaking';nextButton.hidden=phase!=='revealed';retryButton.hidden=phase!=='hinted';
  }
  function showBox(){
   phase='sealed';prize=pickWeightedCharacter(s.characters);excluded=[];hints.replaceChildren();hints.hidden=true;
@@ -42,7 +42,7 @@ function open(key){
   hints.hidden=false;hints.append(el('strong','Not in this box'),el('p','These characters have been ruled out.','muted'));
   const grid=el('div',undefined,'hint-grid');
   for(const c of excluded){const card=el('div',undefined,'hint-card'),picture=el('div',undefined,'hint-picture');picture.append(img(c.image,c.name),el('span','×','hint-cross'));card.append(picture,el('small',c.name));grid.append(card)}
-  hints.append(grid);message.textContent='Ready? Your mystery character is still inside.';sync();
+  hints.append(grid);message.textContent='Like these hints? Open this box or try another one.';sync();
  }
  function reveal(){
   if(!['sealed','hinted'].includes(phase)||screen!==token)return;
@@ -65,7 +65,7 @@ function open(key){
    burst.append(sparkles);if(prize.isSecret)burst.classList.add('secret-burst');stage.replaceChildren(burst);message.textContent=prize.isSecret?'✦ SECRET PULL! '+prize.name+'! ✦':'✦ You got '+prize.name+'! ✦';sync();update();
   }
  }
- controls.append(shakeButton,openButton,nextButton);hero.append(el('small','MYSTERY SERIES'),title,stats,stage,message,hints,controls);app.append(hero,el('h2','Your lineup'),collection);showBox();update();
+ controls.append(shakeButton,openButton,retryButton,nextButton);hero.append(el('small','MYSTERY SERIES'),title,stats,stage,message,hints,controls);app.append(hero,el('h2','Your lineup'),collection);showBox();update();
 }
 document.querySelector('#home').onclick=home;home();
 </script></body></html>
