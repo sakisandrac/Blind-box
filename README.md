@@ -1,15 +1,15 @@
 # Blind Box Studio
 
-A mobile-friendly virtual blind box simulator. Create a series, upload packaging and character images, tap to shake and reveal a random character, and track duplicates and unlocked characters.
+A static virtual blind box simulator with animated random character reveals. Images and series configuration live in this repository. Pull history is session-only.
 
-## Run locally
+## GitHub Pages
 
-Serve the repository with `python3 -m http.server 8000` and open http://localhost:8000.
+In Settings → Pages, select GitHub Actions as the source. Merge the deployment workflow into main, or run it manually from Actions. The workflow validates the collection assets and publishes only the site files. No build dependencies, database or secrets are needed.
 
-## Deploy
+## Add a collection
 
-Cloudflare Pages: connect this repository, select main, choose no framework, leave the build command empty and use `.` as the output directory. No backend or environment variables are required for this MVP.
+Upload the box and character pictures to the repository and add a series to collections.json with relative image paths. Each character has equal odds; duplicates are possible.
 
-## Storage and odds
+## Local development
 
-Series, image data and pull history are stored in IndexedDB on the current browser/device. Clearing site data deletes them. There is no account, cloud sync or sharing yet. Each character has equal independent odds and duplicates are possible. PNG, JPEG, WebP and GIF uploads up to 15 MB per image are supported, subject to browser storage limits.
+Run `python3 -m http.server 8000` and open http://localhost:8000.
