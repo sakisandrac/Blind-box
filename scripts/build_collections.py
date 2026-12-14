@@ -42,3 +42,16 @@ for folder in sorted((root / 'collections').iterdir()):
 if not series_list:
     raise ValueError('No collections found')
 (out / 'collections.json').write_text(json.dumps(series_list, ensure_ascii=False, indent=2))
+
+# Generate a versioned offline cache from the complete deployed collection set.
+import hashlib
+shutil.copy2(root / 'manifest.webmanifest', out / 'manifest.webmanifest')
+shutil.copy2(root / 'icon.svg', out / 'icon.svg')
+assets = sorted(p for p in out.rglob('*') if p.is_file() and p.name != 'sw.js')
+digest = hashlib.sha256()
+for p in assets:
+    digest.update(p.relative_to(out).as_posix().encode())
+    digest.update(p.read_bytes())
+urls = ['./', *['./' + p.relative_to(out).as_posix() for p in assets]]
+worker = (root / 'sw.js').read_text().replace('__CACHE_VERSION__', digest.hexdigest()[:20]).replace('__ASSET_LIST__', json.dumps(urls))
+(out / 'sw.js').write_text(worker)
